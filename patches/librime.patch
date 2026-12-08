@@ -1,9 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b3a6ccb..b3e24a8 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -133,8 +133,8 @@ endif()
- find_package(Threads REQUIRED)
-
+@@ -135,4 +135,4 @@ find_package(Threads REQUIRED)
  if(ENABLE_LOGGING)
 -  # Always use the bundled, pinned spdlog so that the library is linked
 -  # statically and no new runtime dependency is introduced.
@@ -11,16 +10,11 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +  # Use the statically installed spdlog built by prebuilder.
    if(NOT TARGET spdlog::spdlog)
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index de5d773..c45b8f9 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -156,6 +156,8 @@ if(BUILD_SHARED_LIBS)
- else()
-   add_library(rime-static STATIC ${rime_src})
-   target_link_libraries(rime-static PUBLIC ${rime_deps})
+@@ -114,2 +114,4 @@ else()
+   target_link_libraries(rime-static PUBLIC ${rime_deps} PRIVATE rime-build-options)
 +  target_compile_options(rime-static PRIVATE "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=.")
 +  target_compile_definitions(rime-static PRIVATE BOOST_DISABLE_CURRENT_LOCATION BOOST_ALL_NO_EMBEDDED_GDB_SCRIPTS)
    set_target_properties(rime-static PROPERTIES
-     OUTPUT_NAME "rime" PREFIX "lib"
-     ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
--- 
-2.47.0
